@@ -30,8 +30,17 @@
         <div class="logo">AskYourPDF</div>
       </div>
     </div>
-    <div class="container">
-      <div class="left">
+
+    <div class="container mobileTab">
+      <!-- Tab links -->
+      <div class="tab">
+        <button class="tablinks active" data-tab-name="pdf-viewer">PDF Viewer</button>
+        <button class="tablinks" data-tab-name="ai-chat">AI Chat</button>
+      </div>
+    </div>
+
+    <div class="container main">
+      <div class="left tabcontent" id="pdf-viewer">
         <h2>Upload PDF</h2>
 
         <div class="uploadContainer">
@@ -65,7 +74,7 @@
         </div>
       </div>
 
-      <div class="right">
+      <div class="right tabcontent" id="ai-chat">
         <h2>AI Assist</h2>
 
         <div id="chat">

@@ -21,7 +21,39 @@ body > .top > .wrapper .logo {
   font-weight: 500;
   font-size: 22px;
 }
-body .container {
+body .container.mobileTab {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px;
+  display: none;
+}
+@media (max-width: 768px) {
+  body .container.mobileTab {
+    display: block;
+  }
+}
+body .container.mobileTab .tab {
+  background-color: #f3f3f3;
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  border: 1px solid #b3b3b3;
+  border-radius: 10px;
+}
+body .container.mobileTab .tab .tablinks {
+  flex: 1 1 50%;
+  border: none;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 20px 0;
+  background-color: transparent;
+  border-radius: 10px;
+}
+body .container.mobileTab .tab .tablinks.active {
+  background-color: white;
+  color: #2563eb;
+}
+body .container.main {
   max-width: 1400px;
   margin: 0 auto;
   padding: 10px;
@@ -29,44 +61,68 @@ body .container {
   gap: 10px;
   position: relative;
 }
-body .container h2,
-body .container h3 {
+@media (max-width: 768px) {
+  body .container.main {
+    flex-direction: column;
+    gap: 0;
+    min-height: calc(100vh - 160px);
+  }
+}
+body .container.main h2,
+body .container.main h3 {
   margin: 0;
   font-weight: 400;
 }
-body .container > .left {
+body .container.main > .left {
   flex: 1 1 60%;
   background-color: #f3f3f3;
   padding: 20px;
   border: 1px solid #b3b3b3;
   border-radius: 10px;
 }
-body .container > .left > h2 {
+@media (max-width: 768px) {
+  body .container.main > .left {
+    display: block;
+  }
+}
+body .container.main > .left > h2 {
   padding-bottom: 10px;
 }
-body .container > .left .uploadContainer {
+body .container.main > .left .uploadContainer {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-body .container > .left .uploadContainer #uploadPdfButton {
+@media (max-width: 555px) {
+  body .container.main > .left .uploadContainer {
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 555px) {
+  body .container.main > .left .uploadContainer #apiKey {
+    margin: 0;
+  }
+}
+body .container.main > .left .uploadContainer #uploadPdfButton {
   margin: 0;
 }
-body .container > .left #statusError {
+body .container.main > .left #statusError {
   margin: 5px 0;
   color: red;
 }
-body .container > .left .pdfContainer {
+body .container.main > .left .pdfContainer {
   position: relative;
   display: block;
   margin-top: 20px;
 }
-body .container > .left .pdfContainer #pdfCanvas {
+body .container.main > .left .pdfContainer #pdfCanvas {
   display: block;
   width: 100% !important;
   height: auto !important;
 }
-body .container > .left .pdfContainer .textLayer {
+body .container.main > .left .pdfContainer .textLayer {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -76,10 +132,10 @@ body .container > .left .pdfContainer .textLayer {
   -webkit-user-select: text;
   z-index: 1;
 }
-body .container > .left .pdfContainer .textLayer::selection {
+body .container.main > .left .pdfContainer .textLayer::selection {
   background: rgba(0, 100, 255, 0.3);
 }
-body .container > .left .pdfContainer .textLayer span {
+body .container.main > .left .pdfContainer .textLayer span {
   position: absolute;
   white-space: pre;
   color: transparent;
@@ -88,7 +144,7 @@ body .container > .left .pdfContainer .textLayer span {
   user-select: text;
   -webkit-user-select: text;
 }
-body .container > .left .pdfContainer .linkLayer {
+body .container.main > .left .pdfContainer .linkLayer {
   position: absolute;
   top: 0;
   left: 0;
@@ -96,7 +152,7 @@ body .container > .left .pdfContainer .linkLayer {
   z-index: 2;
   pointer-events: none;
 }
-body .container > .left .pdfContainer .linkLayer a {
+body .container.main > .left .pdfContainer .linkLayer a {
   position: absolute;
   display: block;
   background: transparent;
@@ -105,14 +161,14 @@ body .container > .left .pdfContainer .linkLayer a {
   text-decoration: none;
   outline: none;
 }
-body .container > .left .pdfContainer .linkLayer a:hover {
+body .container.main > .left .pdfContainer .linkLayer a:hover {
   background: rgba(37, 99, 235, 0.12);
 }
-body .container > .left .pdfContainer .linkLayer a:focus-visible {
+body .container.main > .left .pdfContainer .linkLayer a:focus-visible {
   outline: 2px solid #2563eb;
   background: rgba(37, 99, 235, 0.12);
 }
-body .container > .right {
+body .container.main > .right {
   flex: 1 1 40%;
   background-color: #f3f3f3;
   padding: 20px;
@@ -122,12 +178,23 @@ body .container > .right {
   position: sticky;
   top: 10px;
 }
-body .container > .right #chat {
+@media (max-width: 768px) {
+  body .container.main > .right {
+    display: none;
+    height: auto;
+  }
+}
+body .container.main > .right #chat {
   height: calc(100% - 70px);
   overflow-y: auto;
   padding: 20px 0;
 }
-body .container > .right #chat .message {
+@media (max-width: 768px) {
+  body .container.main > .right #chat {
+    height: calc(100vh - 290px);
+  }
+}
+body .container.main > .right #chat .message {
   padding: 10px;
   margin: 10px 0;
   border-radius: 8px;
@@ -135,24 +202,24 @@ body .container > .right #chat .message {
   display: flex;
   flex-direction: column;
 }
-body .container > .right #chat .message > * {
+body .container.main > .right #chat .message > * {
   margin-top: 6px;
   margin-bottom: 6px;
 }
-body .container > .right #chat .message > :first-child {
+body .container.main > .right #chat .message > :first-child {
   margin-top: 0;
 }
-body .container > .right #chat .message > :last-child {
+body .container.main > .right #chat .message > :last-child {
   margin-bottom: 0;
 }
-body .container > .right #chat .user {
+body .container.main > .right #chat .user {
   background: #2b54df;
   color: white;
 }
-body .container > .right #chat .ai {
+body .container.main > .right #chat .ai {
   background: #c9e9f4;
 }
-body .container > .right .questionWrapper {
+body .container.main > .right .questionWrapper {
   display: flex;
   align-items: flex-end;
   position: absolute;
@@ -161,7 +228,7 @@ body .container > .right .questionWrapper {
   width: calc(100% - 20px);
   margin: 10px;
 }
-body .container > .right .questionWrapper #question {
+body .container.main > .right .questionWrapper #question {
   width: calc(100% - 60px);
   position: absolute;
   bottom: 0;
@@ -172,21 +239,21 @@ body .container > .right .questionWrapper #question {
   min-height: calc(1lh + 16px);
   max-height: calc(5lh + 16px);
 }
-body .container > .right .questionWrapper #askBtn {
+body .container.main > .right .questionWrapper #askBtn {
   margin: 0;
   position: absolute;
   bottom: 0;
   right: 0;
 }
-body .container > .right .questionWrapper #askBtn:disabled {
+body .container.main > .right .questionWrapper #askBtn:disabled {
   background: #a7a7a7;
 }
-body .container input,
-body .container button {
+body .container.main input,
+body .container.main button {
   padding: 8px 12px;
   margin: 8px 0;
 }
-body .container button {
+body .container.main button {
   background: #2563eb;
   color: white;
   border: none;

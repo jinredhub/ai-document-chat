@@ -542,5 +542,27 @@ $(document).ready(function () {
     });
     // end custom file input -------------------------
 
+    // tabs ----------------------------------
+    $('.tablinks').on('click', function(e) {
+        console.log('hh');
+
+        const tabName = $(this).attr('data-tab-name');
+        console.log('tname', tabName);
+
+        // hide them
+        document.querySelectorAll('.tabcontent').forEach(tabcontent => {
+            tabcontent.style.display = "none";
+        });
+
+        // remove active class
+        document.querySelectorAll('.tablinks').forEach(tablink => {
+            tablink.className = tablink.className.replace(" active", "");
+        });
+
+        // show the current tab and add active class the button
+        document.getElementById(tabName).style.display = "block";
+        e.currentTarget.className += " active";
+    })
+    // end tabs -------------------------------
 
 });
