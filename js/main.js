@@ -422,6 +422,9 @@ $(document).ready(function () {
 
     // Ask questions about PDF
 
+    // Store the previous response ID
+    let previousResponseId = null;
+
     async function askQuestion() {
         const apiKey = document.getElementById("apiKey").value;
         const question = document.getElementById("question").value.trim();
@@ -461,6 +464,8 @@ $(document).ready(function () {
                             Do not invent information.
                             Mention page numbers when possible.
                         `,
+                    // continue the previous conversation
+                    previous_response_id: previousResponseId || undefined,
                     input: [
                         {
                             role: "user",
@@ -487,6 +492,9 @@ $(document).ready(function () {
             if (!response.ok) {
                 throw new Error(data.error?.message || "Request failed");
             }
+
+            // save response ID for the next question
+            previousResponseId = data.id;
 
             loading.remove();
 
