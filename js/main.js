@@ -410,6 +410,9 @@ $(document).ready(function () {
             fileId = data.id;
             // console.log('fileId', fileId)
 
+            // reset previous response id
+            previousResponseId = null;
+
             document.getElementById("askBtn").disabled = false;
 
             addMessage("PDF uploaded successfully! Ask your questions.", "ai");
