@@ -452,7 +452,7 @@ $(document).ready(function () {
                     Authorization: "Bearer " + apiKey,
                 },
                 body: JSON.stringify({
-                    model: "gpt-5.6-sol",
+                    model: "gpt-6-luna",
                     instructions: `
                             You are a PDF question answering assistant.
 
